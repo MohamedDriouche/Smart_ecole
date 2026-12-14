@@ -1,0 +1,36 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: registration-service
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: registration
+        format_sql: true
+    show-sql: true
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+academic:
+  service:
+    url: ${ACADEMIC_SERVICE_URL:http://localhost:8081}
+    connect-timeout-ms: 1000
+    read-timeout-ms: 2000
